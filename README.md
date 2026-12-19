@@ -1,6 +1,6 @@
 # Campus Voice: School Feedback and Suggestion System
 
-Team: _add member names here_
+Team: Francis Adrian Dayag, Aljhune Undecimo, Gabriel Ibo
 
 ## Install
 ```bash
