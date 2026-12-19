@@ -1,0 +1,10 @@
+const r = require('express').Router();
+const c = require('../controllers/feedbackController');
+const { isLoggedIn } = require('../middleware/auth');
+const asyncHandler = require('../middleware/asyncHandler');
+r.get('/', asyncHandler(c.landing));
+r.get('/submit', asyncHandler(c.form));
+r.post('/submit', asyncHandler(c.submit));
+r.get('/track', asyncHandler(c.trackForm));
+r.get('/student/dashboard', isLoggedIn, asyncHandler(c.studentDashboard));
+module.exports = r;
