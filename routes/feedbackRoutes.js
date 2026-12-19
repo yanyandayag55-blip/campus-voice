@@ -5,6 +5,8 @@ const asyncHandler = require('../middleware/asyncHandler');
 r.get('/', asyncHandler(c.landing));
 r.get('/submit', asyncHandler(c.form));
 r.post('/submit', asyncHandler(c.submit));
+r.get('/submit/success', asyncHandler(c.success));
 r.get('/track', asyncHandler(c.trackForm));
 r.get('/student/dashboard', isLoggedIn, asyncHandler(c.studentDashboard));
+r.get('/student/feedback/:id', isLoggedIn, asyncHandler(c.studentFeedback));
 module.exports = r;

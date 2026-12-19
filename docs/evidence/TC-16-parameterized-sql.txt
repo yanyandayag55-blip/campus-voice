@@ -1,0 +1,6 @@
+TC-16 - Parameterized SQL
+Executed: 2026-12-19T05:18:19.435Z
+Environment: Node v26.15.0, Windows
+Command: node docs/testing/run-tests.js TC-16
+Result: PASS
+Assertions: all implementation checks passed

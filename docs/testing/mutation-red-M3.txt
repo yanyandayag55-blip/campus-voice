@@ -1,0 +1,91 @@
+
+> campus-voice@1.0.0 test
+> vitest run --reporter=verbose tests/validation.test.js tests/routes.test.js
+
+
+ RUN  v5.1.2 C:/Projects/campus-voice
+
+ ✓ tests/routes.test.js > public routes > GET /health reports ok 43ms
+ ✓ tests/routes.test.js > anonymous access > redirects an anonymous user away from a protected dashboard 10ms
+ ✓ tests/routes.test.js > POST /submit > redirects with 303 after a valid submission 33ms
+ ✓ tests/routes.test.js > POST /submit > rejects invalid input with 422 and keeps typed values 21ms
+ ✓ tests/routes.test.js > POST /submit > refuses a POST without a CSRF token 10ms
+ ✓ tests/routes.test.js > ownership and roles > student s2 cannot read request 7 owned by s1 153ms
+ ✓ tests/routes.test.js > ownership and roles > student s1 can read their own request 7 129ms
+ × tests/routes.test.js > ownership and roles > a student is refused the admin dashboard with 403 151ms
+   → expected 500 to be 403 // Object.is equality
+ ✓ tests/routes.test.js > ownership and roles > staff can open reports 130ms
+ ✓ tests/routes.test.js > ownership and roles > a new student sees the empty state 129ms
+ ✓ tests/validation.test.js > validateFeedback > accepts a valid feedback 5ms
+ ✓ tests/validation.test.js > validateFeedback > rejects an unknown category 1ms
+ ✓ tests/validation.test.js > validateFeedback > subject empty -> valid: false 0ms
+ ✓ tests/validation.test.js > validateFeedback > subject one character -> valid: false 0ms
+ ✓ tests/validation.test.js > validateFeedback > subject four characters -> valid: false 0ms
+ ✓ tests/validation.test.js > validateFeedback > subject exact minimum -> valid: true 0ms
+ ✓ tests/validation.test.js > validateFeedback > subject exact maximum -> valid: true 0ms
+ ✓ tests/validation.test.js > validateFeedback > subject one past maximum -> valid: false 0ms
+ ✓ tests/validation.test.js > validateFeedback > message empty -> valid: false 1ms
+ ✓ tests/validation.test.js > validateFeedback > message one character -> valid: false 1ms
+ ✓ tests/validation.test.js > validateFeedback > message four characters -> valid: false 0ms
+ ✓ tests/validation.test.js > validateFeedback > message exact minimum -> valid: true 0ms
+ ✓ tests/validation.test.js > validateFeedback > message exact maximum -> valid: true 0ms
+ ✓ tests/validation.test.js > validateFeedback > message one past maximum -> valid: false 0ms
+ ✓ tests/validation.test.js > validateFeedback > accepts ñ and apostrophes 0ms
+ ✓ tests/validation.test.js > validateFeedback > trims surrounding whitespace 0ms
+ ✓ tests/validation.test.js > validateFeedback > handles missing body without throwing 0ms
+ ✓ tests/validation.test.js > validateFeedback > rejects unknown type and urgency 1ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 27 passed (28)
+   Start at  14:26:17
+   Duration  3.32s (tests 60%, import 37%, worker 2%)
+
+    Isolate  2 workers spawned · ~305ms startup each (spawn + environment, per file)
+             at least ~305ms faster with isolate: false — reuses workers across files instead of one per file
+
+stderr | tests/routes.test.js > ownership and roles > a student is refused the admin dashboard with 403
+`scope` option is deprecated and will be removed in EJS 3
+TypeError: C:\Projects\campus-voice\views\admin-dashboard.ejs:22
+    20|   <tr><td class="nw"><%= i.tracking_code %></td><td><%= i.subject %></td><td><%= i.category %></td>
+    21|   <td class="u-<%= i.urgency %>"><%= i.urgency %></td>
+ >> 22|   <td><span class="badge s-<%= i.status %>"><%= i.status %></span></td><td class="nw"><%= i.created_at.slice(0,10) %></td>
+    23|   <td><a class="btn secondary sm" href="/<%= scope %>/feedback/<%= i.id %>"><%- icon('eye') %>Open</a></td></tr>
+    24|   <% }) %>
+    25| </tbody></table></div>
+
+i.created_at.slice is not a function
+    at eval ("C:\\Projects\\campus-voice\\views\\admin-dashboard.ejs":73:39)
+    at Array.forEach (<anonymous>)
+    at String.eval ("C:\\Projects\\campus-voice\\views\\admin-dashboard.ejs":54:14)
+    at admin-dashboard (C:\Projects\campus-voice\node_modules\ejs\lib\ejs.js:703:17)
+    at tryHandleCache (C:\Projects\campus-voice\node_modules\ejs\lib\ejs.js:274:36)
+    at exports.renderFile [as engine] (C:\Projects\campus-voice\node_modules\ejs\lib\ejs.js:491:10)
+    at View.render (C:\Projects\campus-voice\node_modules\express\lib\view.js:135:8)
+    at tryRender (C:\Projects\campus-voice\node_modules\express\lib\application.js:657:10)
+    at app.render (C:\Projects\campus-voice\node_modules\express\lib\application.js:609:3)
+    at ServerResponse.render (C:\Projects\campus-voice\node_modules\express\lib\response.js:1049:7) {
+  path: 'C:\\Projects\\campus-voice\\views\\admin-dashboard.ejs'
+}
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/routes.test.js > ownership and roles > a student is refused the admin dashboard with 403
+AssertionError: expected 500 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 500
+
+ ❯ tests/routes.test.js:95:24
+     93|     const s1 = await loginAs('s1@school.edu');
+     94|     const res = await s1.get('/admin/dashboard');
+     95|     expect(res.status).toBe(403);
+       |                        ^
+     96|   });
+     97|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

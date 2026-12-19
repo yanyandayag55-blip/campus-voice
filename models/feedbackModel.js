@@ -39,6 +39,14 @@ exports.findById = async (id) => {
   return rows[0];
 };
 
+exports.findByIdForUser = async (id, userId) => {
+  const { rows } = await db.query(
+    'SELECT f.*, u.name AS sender FROM feedback f LEFT JOIN users u ON u.id = f.user_id WHERE f.id = $1 AND f.user_id = $2',
+    [id, userId]
+  );
+  return rows[0];
+};
+
 exports.byUser = async (uid) => {
   const { rows } = await db.query('SELECT * FROM feedback WHERE user_id = $1 ORDER BY id DESC', [uid]);
   return rows;

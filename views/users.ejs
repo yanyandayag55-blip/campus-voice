@@ -1,6 +1,7 @@
 <%- include('partials/header', {title:'Users'}) %>
 <h1>User management</h1>
 <form class="card" method="post" action="/admin/users" data-validate novalidate>
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
   <div class="error client-error" hidden>Please fill in all required fields.</div>
   <% if (errors.length) { %><div class="error" role="alert"><% errors.forEach(function(e){ %><div><%= e %></div><% }) %></div><% } %>
   <div class="row">
@@ -16,7 +17,7 @@
   <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody>
   <% users.forEach(function(u){ %>
   <tr><td><%= u.name %></td><td><%= u.email %></td><td><%= u.role %></td><td><%= u.is_active ? 'Active' : 'Deactivated' %></td>
-  <td><% if (u.id !== user.id) { %><form method="post" action="/admin/users/<%= u.id %>/toggle"><button class="btn secondary sm" type="submit"><%- icon(u.is_active ? 'ban' : 'check') %><%= u.is_active ? 'Deactivate' : 'Reactivate' %></button></form><% } %></td></tr>
+  <td><% if (u.id !== user.id) { %><form method="post" action="/admin/users/<%= u.id %>/toggle"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn secondary sm" type="submit"><%- icon(u.is_active ? 'ban' : 'check') %><%= u.is_active ? 'Deactivate' : 'Reactivate' %></button></form><% } %></td></tr>
   <% }) %>
 </tbody></table></div>
 <%- include('partials/footer') %>

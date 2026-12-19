@@ -1,5 +1,8 @@
-const bcrypt = require('bcrypt');
-const { Pool } = require('pg');
+if (process.env.NODE_ENV === 'test') {
+  module.exports = require('../tests/setup/test-db');
+} else {
+  const bcrypt = require('bcrypt');
+  const { Pool } = require('pg');
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 
@@ -58,8 +61,9 @@ async function initialize() {
   }
 }
 
-module.exports = {
-  initialize,
-  query: (text, params) => pool.query(text, params),
-  pool
-};
+  module.exports = {
+    initialize,
+    query: (text, params) => pool.query(text, params),
+    pool
+  };
+}

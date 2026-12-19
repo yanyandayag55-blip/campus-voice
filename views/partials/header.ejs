@@ -61,7 +61,7 @@
       <% if (user) { %>
         <div class="user-chip"><span class="avatar" aria-hidden="true"><%= user.name.charAt(0).toUpperCase() %></span>
           <span class="who"><b><%= user.name %></b><small><%= user.role %></small></span></div>
-        <form method="post" action="/logout"><button class="nav-link as-btn" type="submit"><%- icon('logout') %><span>Log out</span></button></form>
+        <form method="post" action="/logout"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="nav-link as-btn" type="submit"><%- icon('logout') %><span>Log out</span></button></form>
       <% } else { %>
         <%- L('/login', 'login', 'Log in') %>
         <%- L('/signup', 'userplus', 'Sign up') %>

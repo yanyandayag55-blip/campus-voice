@@ -4,6 +4,7 @@
 
     <section class="pane pane-login" aria-label="Log in" <%= mode === 'signup' ? 'inert' : '' %>>
       <form method="post" action="/login" data-validate novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
         <h2>Welcome back</h2>
         <p class="hint">Log in to track and manage your feedback.</p>
         <div class="error client-error" hidden>Please fill in all required fields.</div>
@@ -19,6 +20,7 @@
 
     <section class="pane pane-signup" aria-label="Sign up" <%= mode === 'signup' ? '' : 'inert' %>>
       <form method="post" action="/signup" data-validate novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
         <h2>Create account</h2>
         <p class="hint">Students and teachers can sign up here.</p>
         <div class="error client-error" hidden>Please fill in all required fields.</div>

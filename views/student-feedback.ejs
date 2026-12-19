@@ -1,0 +1,10 @@
+<%- include('partials/header', {title:'Feedback details'}) %>
+<h1><%= item.subject %></h1>
+<div class="card">
+  <p><b>Tracking code:</b> <%= item.tracking_code %></p>
+  <p><b>Category:</b> <%= item.category %></p>
+  <p><b>Status:</b> <%= item.status %></p>
+  <p><b>Message:</b> <%= item.message %></p>
+  <% if (item.response) { %><p><b>School reply:</b> <%= item.response %></p><% } %>
+</div>
+<%- include('partials/footer') %>

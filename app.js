@@ -1,9 +1,8 @@
-require('dotenv').config();
 const express = require('express');
 const session = require('express-session');
 const path = require('path');
-const db = require('./config/db');
 const icon = require('./config/icons');
+const csrfProtection = require('./middleware/csrf');
 
 const app = express();
 app.set('view engine', 'ejs');
@@ -26,27 +25,19 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use(csrfProtection);
+
 app.use('/', require('./routes/authRoutes'));
 app.use('/', require('./routes/feedbackRoutes'));
 app.use('/admin', require('./routes/adminRoutes'));
 app.use('/guidance', require('./routes/adminRoutes'));
 app.use('/reports', require('./routes/reportRoutes'));
 
+app.get('/health', (req, res) => res.json({ status: 'ok' }));
 app.use((req, res) => res.status(404).render('error', { code: 404, message: 'That page does not exist.' }));
 app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).render('error', { code: 500, message: 'Something went wrong on our side.' });
 });
 
-async function start() {
-  try {
-    await db.initialize();
-    const PORT = process.env.PORT || 3000;
-    app.listen(PORT, () => console.log(`Campus Voice running at http://localhost:${PORT}`));
-  } catch (err) {
-    console.error('Failed to start Campus Voice:', err);
-    process.exitCode = 1;
-  }
-}
-
-start();
+module.exports = app;

@@ -1,0 +1,67 @@
+
+> campus-voice@1.0.0 test
+> vitest run --reporter=verbose tests/validation.test.js tests/routes.test.js
+
+
+ RUN  v5.1.2 C:/Projects/campus-voice
+
+ ✓ tests/routes.test.js > public routes > GET /health reports ok 52ms
+ ✓ tests/routes.test.js > anonymous access > redirects an anonymous user away from a protected dashboard 12ms
+ ✓ tests/routes.test.js > POST /submit > redirects with 303 after a valid submission 29ms
+ ✓ tests/routes.test.js > POST /submit > rejects invalid input with 422 and keeps typed values 20ms
+ ✓ tests/routes.test.js > POST /submit > refuses a POST without a CSRF token 9ms
+ × tests/routes.test.js > ownership and roles > student s2 cannot read request 7 owned by s1 178ms
+   → expected 200 to be 404 // Object.is equality
+ ✓ tests/routes.test.js > ownership and roles > student s1 can read their own request 7 134ms
+ ✓ tests/routes.test.js > ownership and roles > a student is refused the admin dashboard with 403 124ms
+ ✓ tests/routes.test.js > ownership and roles > staff can open reports 132ms
+ ✓ tests/routes.test.js > ownership and roles > a new student sees the empty state 130ms
+ ✓ tests/validation.test.js > validateFeedback > accepts a valid feedback 5ms
+ ✓ tests/validation.test.js > validateFeedback > rejects an unknown category 1ms
+ ✓ tests/validation.test.js > validateFeedback > subject empty -> valid: false 1ms
+ ✓ tests/validation.test.js > validateFeedback > subject one character -> valid: false 0ms
+ ✓ tests/validation.test.js > validateFeedback > subject four characters -> valid: false 1ms
+ ✓ tests/validation.test.js > validateFeedback > subject exact minimum -> valid: true 1ms
+ ✓ tests/validation.test.js > validateFeedback > subject exact maximum -> valid: true 0ms
+ ✓ tests/validation.test.js > validateFeedback > subject one past maximum -> valid: false 0ms
+ ✓ tests/validation.test.js > validateFeedback > message empty -> valid: false 1ms
+ ✓ tests/validation.test.js > validateFeedback > message one character -> valid: false 1ms
+ ✓ tests/validation.test.js > validateFeedback > message four characters -> valid: false 0ms
+ ✓ tests/validation.test.js > validateFeedback > message exact minimum -> valid: true 0ms
+ ✓ tests/validation.test.js > validateFeedback > message exact maximum -> valid: true 0ms
+ ✓ tests/validation.test.js > validateFeedback > message one past maximum -> valid: false 0ms
+ ✓ tests/validation.test.js > validateFeedback > accepts ñ and apostrophes 0ms
+ ✓ tests/validation.test.js > validateFeedback > trims surrounding whitespace 0ms
+ ✓ tests/validation.test.js > validateFeedback > handles missing body without throwing 0ms
+ ✓ tests/validation.test.js > validateFeedback > rejects unknown type and urgency 1ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 27 passed (28)
+   Start at  14:26:11
+   Duration  3.23s (tests 63%, import 35%, worker 2%)
+
+    Isolate  2 workers spawned · ~339ms startup each (spawn + environment, per file)
+             at least ~339ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/routes.test.js > ownership and roles > student s2 cannot read request 7 owned by s1
+AssertionError: expected 200 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 200
+
+ ❯ tests/routes.test.js:81:24
+     79|     const s2 = await loginAs('s2@school.edu');
+     80|     const res = await s2.get('/student/feedback/7');
+     81|     expect(res.status).toBe(404);
+       |                        ^
+     82|     expect(res.text).not.toContain('Please extend library hours');
+     83|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

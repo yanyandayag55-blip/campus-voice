@@ -1,0 +1,88 @@
+
+> campus-voice@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 C:/Projects/campus-voice
+
+ ✓ tests/routes.test.js > public routes > GET /health reports ok 89ms
+ ✓ tests/routes.test.js > anonymous access > redirects an anonymous user away from a protected dashboard 32ms
+ ✓ tests/routes.test.js > POST /submit > redirects with 303 after a valid submission 60ms
+ ✓ tests/routes.test.js > POST /submit > rejects invalid input with 422 and keeps typed values 40ms
+ ✓ tests/routes.test.js > POST /submit > refuses a POST without a CSRF token 36ms
+ ✓ tests/routes.test.js > ownership and roles > student s2 cannot read request 7 owned by s1 241ms
+ ✓ tests/routes.test.js > ownership and roles > student s1 can read their own request 7 218ms
+ ✓ tests/routes.test.js > ownership and roles > a student is refused the admin dashboard with 403 237ms
+ ✓ tests/routes.test.js > ownership and roles > staff can open reports 202ms
+ ✓ tests/routes.test.js > ownership and roles > a new student sees the empty state 228ms
+ ✓ tests/validation.test.js > validateFeedback > accepts a valid feedback 8ms
+ ✓ tests/validation.test.js > validateFeedback > rejects an unknown category 1ms
+ ✓ tests/validation.test.js > validateFeedback > subject empty -> valid: false 1ms
+ ✓ tests/validation.test.js > validateFeedback > subject one character -> valid: false 1ms
+ ✓ tests/validation.test.js > validateFeedback > subject four characters -> valid: false 1ms
+ ✓ tests/validation.test.js > validateFeedback > subject exact minimum -> valid: true 0ms
+ ✓ tests/validation.test.js > validateFeedback > subject exact maximum -> valid: true 0ms
+ ✓ tests/validation.test.js > validateFeedback > subject one past maximum -> valid: false 0ms
+ ✓ tests/validation.test.js > validateFeedback > message empty -> valid: false 1ms
+ ✓ tests/validation.test.js > validateFeedback > message one character -> valid: false 1ms
+ ✓ tests/validation.test.js > validateFeedback > message four characters -> valid: false 0ms
+ ✓ tests/validation.test.js > validateFeedback > message exact minimum -> valid: true 0ms
+ ✓ tests/validation.test.js > validateFeedback > message exact maximum -> valid: true 0ms
+ ✓ tests/validation.test.js > validateFeedback > message one past maximum -> valid: false 0ms
+ ✓ tests/validation.test.js > validateFeedback > accepts ñ and apostrophes 0ms
+ ✓ tests/validation.test.js > validateFeedback > trims surrounding whitespace 1ms
+ ✓ tests/validation.test.js > validateFeedback > handles missing body without throwing 0ms
+ ✓ tests/validation.test.js > validateFeedback > rejects unknown type and urgency 1ms
+
+ Test Files  2 passed (2)
+      Tests  28 passed (28)
+   Start at  14:25:07
+   Duration  7.05s (tests 51%, import 47%, worker 2%)
+
+    Isolate  2 workers spawned · ~827ms startup each (spawn + environment, per file)
+             at least ~827ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+> campus-voice@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 C:/Projects/campus-voice
+
+ ✓ tests/routes.test.js > public routes > GET /health reports ok 56ms
+ ✓ tests/routes.test.js > anonymous access > redirects an anonymous user away from a protected dashboard 11ms
+ ✓ tests/routes.test.js > POST /submit > redirects with 303 after a valid submission 51ms
+ ✓ tests/routes.test.js > POST /submit > rejects invalid input with 422 and keeps typed values 22ms
+ ✓ tests/routes.test.js > POST /submit > refuses a POST without a CSRF token 13ms
+ ✓ tests/routes.test.js > ownership and roles > student s2 cannot read request 7 owned by s1 170ms
+ ✓ tests/routes.test.js > ownership and roles > student s1 can read their own request 7 143ms
+ ✓ tests/routes.test.js > ownership and roles > a student is refused the admin dashboard with 403 133ms
+ ✓ tests/routes.test.js > ownership and roles > staff can open reports 146ms
+ ✓ tests/routes.test.js > ownership and roles > a new student sees the empty state 143ms
+ ✓ tests/validation.test.js > validateFeedback > accepts a valid feedback 7ms
+ ✓ tests/validation.test.js > validateFeedback > rejects an unknown category 1ms
+ ✓ tests/validation.test.js > validateFeedback > subject empty -> valid: false 1ms
+ ✓ tests/validation.test.js > validateFeedback > subject one character -> valid: false 0ms
+ ✓ tests/validation.test.js > validateFeedback > subject four characters -> valid: false 0ms
+ ✓ tests/validation.test.js > validateFeedback > subject exact minimum -> valid: true 0ms
+ ✓ tests/validation.test.js > validateFeedback > subject exact maximum -> valid: true 0ms
+ ✓ tests/validation.test.js > validateFeedback > subject one past maximum -> valid: false 0ms
+ ✓ tests/validation.test.js > validateFeedback > message empty -> valid: false 1ms
+ ✓ tests/validation.test.js > validateFeedback > message one character -> valid: false 1ms
+ ✓ tests/validation.test.js > validateFeedback > message four characters -> valid: false 0ms
+ ✓ tests/validation.test.js > validateFeedback > message exact minimum -> valid: true 0ms
+ ✓ tests/validation.test.js > validateFeedback > message exact maximum -> valid: true 0ms
+ ✓ tests/validation.test.js > validateFeedback > message one past maximum -> valid: false 0ms
+ ✓ tests/validation.test.js > validateFeedback > accepts ñ and apostrophes 0ms
+ ✓ tests/validation.test.js > validateFeedback > trims surrounding whitespace 0ms
+ ✓ tests/validation.test.js > validateFeedback > handles missing body without throwing 0ms
+ ✓ tests/validation.test.js > validateFeedback > rejects unknown type and urgency 1ms
+
+ Test Files  2 passed (2)
+      Tests  28 passed (28)
+   Start at  14:25:18
+   Duration  3.98s (tests 61%, import 36%, worker 2%)
+
+    Isolate  2 workers spawned · ~593ms startup each (spawn + environment, per file)
+             at least ~593ms faster with isolate: false — reuses workers across files instead of one per file
+

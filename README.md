@@ -11,6 +11,20 @@ npm start                # http://localhost:3000
 Create a PostgreSQL database, set `DATABASE_URL` to its connection string, and
 run the app. Tables and demo accounts are created automatically on first run.
 
+## Automated tests
+
+```bash
+cp .env.test.example .env.test
+npm test
+npm run test:mutations
+```
+
+Vitest uses a separate PostgreSQL-compatible in-memory test database and resets
+it before every run. It does not use the development database. The test suite
+contains unit tests, route/integration tests, CSRF/session checks and ownership
+checks. `npm run test:mutations` deliberately breaks three behaviors, proves that
+tests catch each one, and restores every file afterward.
+
 ## Test accounts (password for all: `password123`)
 | Role | Email |
 |---|---|
