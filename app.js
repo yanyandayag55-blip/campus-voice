@@ -4,18 +4,43 @@ const path = require('path');
 const icon = require('./config/icons');
 const csrfProtection = require('./middleware/csrf');
 
+const isProduction = process.env.NODE_ENV === 'production';
+const sessionSecret = process.env.SESSION_SECRET || (isProduction ? null : 'dev-only-secret');
+if (!sessionSecret) {
+  throw new Error('SESSION_SECRET is required in production.');
+}
+
+let sessionStore;
+if (process.env.NODE_ENV !== 'test') {
+  const PgSession = require('connect-pg-simple')(session);
+  const db = require('./config/db');
+  sessionStore = new PgSession({
+    pool: db.pool,
+    tableName: 'session',
+    createTableIfMissing: true
+  });
+}
+
 const app = express();
+if (isProduction) app.set('trust proxy', 1);
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use(session({
-  secret: process.env.SESSION_SECRET || 'dev-only-secret',
+  store: sessionStore,
+  name: 'sid',
+  secret: sessionSecret,
   resave: false,
   saveUninitialized: false,
   rolling: true, // timeout counts from last activity
-  cookie: { httpOnly: true, sameSite: 'lax', maxAge: 30 * 60 * 1000 } // 30 min
+  cookie: {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: isProduction,
+    maxAge: 30 * 60 * 1000
+  }
 }));
 
 app.use((req, res, next) => {

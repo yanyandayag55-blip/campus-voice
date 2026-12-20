@@ -1,0 +1,46 @@
+# Pre-deployment Audit
+
+Date: 2026-12-19
+
+## Git history secret scan
+
+Command:
+
+```bash
+git log -p --all | grep -iE "password|secret|token|api[_-]?key"
+```
+
+Result: Only placeholder values, test-only values, demo account labels and
+source references were found. No real credential was found.
+
+## npm audit
+
+Command:
+
+```bash
+npm audit --audit-level=high
+```
+
+Result: 0 vulnerabilities.
+
+## Production-only install
+
+Command:
+
+```bash
+npm ci --omit=dev
+```
+
+Result: Completed successfully. 99 production packages installed and 0
+vulnerabilities found.
+
+## Production startup check
+
+The production-only install was successful. A full startup was attempted with
+placeholder `DATABASE_URL`, `DB_SSL=false`, and a test-only session secret.
+It stopped at PostgreSQL authentication because no managed database was
+available in this local environment. This is an expected configuration failure,
+not a missing-module failure.
+
+Before a live deployment, replace the placeholder database URL with the Render
+database URL and rerun `npm start` against the managed database.

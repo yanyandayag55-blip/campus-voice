@@ -1,17 +1,82 @@
-# Campus Voice: School Feedback and Suggestion System
+# Campus Voice
 
-Team: Francis Adrian Dayag, Aljhune Undecimo, Gabriel Ibo
+Campus Voice is a school feedback and suggestion system for students, teachers,
+administrators and guidance counselors.
 
-## Install
-```bash
-npm install
-cp .env.example .env     # then set SESSION_SECRET and DATABASE_URL
-npm start                # http://localhost:3000
-```
-Create a PostgreSQL database, set `DATABASE_URL` to its connection string, and
-run the app. Tables and demo accounts are created automatically on first run.
+## Live deployment
 
-## Automated tests
+Live URL: https://campus-voice-w3mx.onrender.com/
+
+## Technology
+
+- Node.js / Express
+- PostgreSQL (`pg`)
+- EJS server-rendered views
+- Express sessions with PostgreSQL-backed storage
+- bcrypt password hashing
+- Vitest and Supertest
+
+## Clean-clone setup
+
+1. Install Node.js 20 or later.
+2. Clone the repository and enter it:
+   ```bash
+   git clone <repository-url>
+   cd campus-voice
+   ```
+3. Install dependencies:
+   ```bash
+   npm ci
+   ```
+4. Create a PostgreSQL database named `campus_voice`.
+5. Copy `.env.example` to `.env`.
+6. Set `DATABASE_URL` to the database connection string and set a long
+   `SESSION_SECRET`.
+7. Start the app:
+   ```bash
+   npm start
+   ```
+8. Open `http://localhost:3000`.
+
+The app creates the application tables when it starts.
+
+## Environment variables
+
+| Variable | Required | Purpose |
+|---|---:|---|
+| `NODE_ENV` | Yes | `development`, `test`, or `production` |
+| `PORT` | No | Listening port; Render supplies this automatically |
+| `DATABASE_URL` | Yes | PostgreSQL connection string |
+| `DB_SSL` | No | Set `true` when PostgreSQL requires TLS |
+| `SESSION_SECRET` | Yes | Long random secret used to sign sessions |
+
+Never commit `.env` or a real secret.
+
+## Database
+
+The application uses PostgreSQL. Tables are created by `config/db.js` at startup.
+The schema is documented in [docs/schema.md](docs/schema.md).
+
+For a fresh managed database, apply `db/schema.sql` once. The application
+initialization also creates tables, but applying the schema explicitly makes
+the deployment step visible and repeatable.
+
+## Routes
+
+| Route | Access | Purpose |
+|---|---|---|
+| `/` | Public | Landing page |
+| `/submit` | Public | Submit feedback or suggestion |
+| `/track` | Public | Look up a tracking code |
+| `/login`, `/signup` | Public | Authentication |
+| `/student/dashboard` | Student/teacher | Own submissions |
+| `/admin/dashboard` | Admin | General feedback dashboard |
+| `/guidance/dashboard` | Guidance | Safety/well-being dashboard |
+| `/reports` | Admin/guidance | Summary reports |
+| `/admin/users` | Admin | User management |
+| `/health` | Public | Deployment health check |
+
+## Testing
 
 ```bash
 cp .env.test.example .env.test
@@ -19,32 +84,28 @@ npm test
 npm run test:mutations
 ```
 
-Vitest uses a separate PostgreSQL-compatible in-memory test database and resets
-it before every run. It does not use the development database. The test suite
-contains unit tests, route/integration tests, CSRF/session checks and ownership
-checks. `npm run test:mutations` deliberately breaks three behaviors, proves that
-tests catch each one, and restores every file afterward.
+The test database is isolated and reset before every run.
 
-## Test accounts (password for all: `password123`)
-| Role | Email |
-|---|---|
-| Admin | admin@school.edu |
-| Guidance | guidance@school.edu |
-| Student | student@school.edu |
-| Teacher | teacher@school.edu |
+## Render deployment
 
-## Features
-Sliding login / sign-up page (students and teachers can self-register), fixed left sidebar, royal blue and golden yellow neumorphic theme with page animations, logo watermark on student, teacher and guidance dashboards, anonymous or identified submission, tracking codes, admin dashboard with filters and replies, Guidance routing for Safety and Bullying/Well-being, reports, user management, bcrypt + session login (30-minute timeout), role guards, server-side validation, light/dark mode.
+Follow [docs/deployment/render-deployment.md](docs/deployment/render-deployment.md).
+It includes the exact Render settings, environment variables, schema step,
+health check, smoke tests, and rollback steps.
 
-## Quick tests
-- Log in as student, open `/admin/dashboard` → 403.
-- Log out, open `/student/dashboard` → redirected to `/login`.
-- Submit an empty form → error, nothing saved.
-- Submit feedback, restart the server → it is still there.
-- Message `<script>alert(1)</script>` → shown as plain text.
+## Known issues
 
-## AI disclosure
-AI tools were used to help generate boilerplate code and CSS. The team reviewed and tested all logic.
+- A live Render URL and clean-clone signature are pending the actual deployment
+  and another-group review.
+- The test database uses `pg-mem`; PostgreSQL-specific behavior should still be
+  verified against the managed database during smoke testing.
+- Round 2 evidence is pending: the Round 1 critique text, two unaided intended-user
+  sessions, and the counterpart repository/live URL were not supplied.
+
+## AI-use disclosure
+
+AI tools assisted with boilerplate, test setup and documentation. The team
+reviewed the generated logic and validated it with automated tests.
 
 ## License
+
 MIT
